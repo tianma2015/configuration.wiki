@@ -6,4 +6,4 @@
 4. chown -R mysql:mysql mysql
 5. 执行 ./scripe/mysql_install_db 报错，缺少perl module  Data:dumperk,yum install antoconf 解决问题，可以单独安装（perl-Data-Dumper）
 6. ./script/mysql_install_db 初始化成功
-7.   
+7. 删除data 文件中的ib*文件， mysqld_safe 启动  
