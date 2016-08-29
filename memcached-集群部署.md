@@ -60,6 +60,16 @@ Memcached与其它常用的分布式缓存（例如EhCache、OSCache、JBoss Cac
   -f file, unix socket path to listen on. default is off
   -i number, max keep alive connections for one memcached server, default is 20
   -v verbose
-12.
-
+12.telnet测试memcached
+  【】$ telnet 127.0.0.1 11211
+   Trying 127.0.0.1...
+   Connected to njdyw (127.0.0.1).
+   Escape character is '^]'.
+   set zhang 0 10 3
+   bar
+   STORED
+   get zhang
+   VALUE zhang 0 3
+   bar
+   END
 
