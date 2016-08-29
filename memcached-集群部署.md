@@ -6,6 +6,7 @@ Memcached与其它常用的分布式缓存（例如EhCache、OSCache、JBoss Cac
 在性能上来看，Memcached比其它分布式缓存系统低一半以上（未考虑大量数据在其它缓存系统进行复制的影响）；但从管理方面来看，Memcached的缓存采用集中管理的模式，应用系统可以水平扩展，而其它分布式缓存在水平扩展的同时，必须同时调整缓存复制策略，一旦应用服务器节点大量扩展，对于缓存服务器间的数据复制将成几何数增加。
 
 下载 ：
+
 wget http://cloud.github.com/downloads/libevent/libevent/libevent-2.0.21-stable.tar.gz
 wget http://memcached.googlecode.com/files/memcached-1.4.15.tar.gz
 wget http://memagent.googlecode.com/files/magent-0.5.tar.gz
