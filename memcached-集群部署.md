@@ -6,10 +6,9 @@ Memcached与其它常用的分布式缓存（例如EhCache、OSCache、JBoss Cac
 在性能上来看，Memcached比其它分布式缓存系统低一半以上（未考虑大量数据在其它缓存系统进行复制的影响）；但从管理方面来看，Memcached的缓存采用集中管理的模式，应用系统可以水平扩展，而其它分布式缓存在水平扩展的同时，必须同时调整缓存复制策略，一旦应用服务器节点大量扩展，对于缓存服务器间的数据复制将成几何数增加。
 
 下载 ：
-
-wget http://cloud.github.com/downloads/libevent/libevent/libevent-2.0.21-stable.tar.gz
-wget http://memcached.googlecode.com/files/memcached-1.4.15.tar.gz
-wget http://memagent.googlecode.com/files/magent-0.5.tar.gz
+* wget http://cloud.github.com/downloads/libevent/libevent/libevent-2.0.21-stable.tar.gz
+* wget http://memcached.googlecode.com/files/memcached-1.4.15.tar.gz  
+* wget http://memagent.googlecode.com/files/magent-0.5.tar.gz
 
 1. yum install gcc
 2. libevent setup: configure --prefix=/usr;make && make install
@@ -39,6 +38,28 @@ wget http://memagent.googlecode.com/files/magent-0.5.tar.gz
    magent -u root -n 51200 -l 192.168.81.128 -p 12000 -s 192.168.81.128:11211
    ps -ef|grep magent
    ps 查看。 
-
+10.magent工作方式
+  1）get操作，先到普通mem上读取；如果失败，再到备份mem上读取(即服务器失效会导致两次读，不过只是特殊情况下的处理，可以接受)
+  2）如果一次get多个key的值，会逐个执行1中的步骤
+  3）delete,incr,decr,add,set,replace,prepend,append,cas，同时操作{普通mem,备份mem}
+    * 写操作：先操作备份men，再操作普通mem
+    * 不关联两者之间操作的成功/失败
+  4）client从magent上断开，不影响magent保持与集群server的链接
+  5）建议：client和magent部署在一起，client通过127.0.0.1访问magent时，效率会更高
+11.magent命令参数
+  -h this message
+  -u uid
+  -g gid
+  -p port, default is 11211. (0 to disable tcp support)
+  -s ip:port, set memcached server ip and port
+  -b ip:port, set backup memcached server ip and port
+  -l ip, local bind ip address, default is 0.0.0.0
+  -n number, set max connections, default is 4096
+  -D don’t go to background
+  -k use ketama key allocation algorithm
+  -f file, unix socket path to listen on. default is off
+  -i number, max keep alive connections for one memcached server, default is 20
+  -v verbose
+12.
 
 
